@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="Unit" format=3 uid="uid://ba3ueld1g3df"]
+
+[ext_resource type="Script" uid="uid://jxdcd3hq32hb" path="res://Scripts/Models/Unit.cs" id="1_01hix"]
+[ext_resource type="Resource" uid="uid://cl4cmu7p46kj3" path="res://Resources/Abilities/RapidStrike.tres" id="1_rjrud"]
+[ext_resource type="Resource" uid="uid://7xqcrcxmb13a" path="res://Resources/Abilities/SlimeToss.tres" id="2_6xq2m"]
+[ext_resource type="Resource" uid="uid://bo1ytn2iaxlc8" path="res://Resources/Abilities/SlimePunch.tres" id="3_1cbrn"]
+
+[resource]
+script = ExtResource("1_01hix")
+Name = "Mushroom slime"
+Side = 1
+Actions = Array[Object]([ExtResource("1_rjrud"), ExtResource("2_6xq2m"), ExtResource("3_1cbrn")])
+Resistances = Array[int]([])
+Weaknesses = Array[int]([3, 0])
+InitialAttack = 0.5
+InitialHp = 5
+InitialMovement = 1
+InitialActionPoints = 1
+InitialSpeed = 2
+metadata/_custom_type_script = "uid://jxdcd3hq32hb"

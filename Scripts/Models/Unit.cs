@@ -32,6 +32,7 @@ public partial class Unit : Resource
     public int MaxActionPoints;
     public int ActionPoints;
     public float Aggro;
+    public TileMask AllowedTiles;
     public int TakeDamage(int damageToTake, Element attackType)
     {
         if (damageToTake == 0) ;
@@ -52,6 +53,7 @@ public partial class Unit : Resource
         MaxActionPoints = InitialActionPoints;
         ActionPoints = InitialActionPoints;
         Aggro = InitialAggro;
+        AllowedTiles = TileMask.AlwaysAbleToAttack(Actions);
     }
 
     public bool ExecuteAction(Action action)

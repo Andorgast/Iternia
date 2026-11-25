@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
+using Godot.Collections;
+using Action = Iternia.Scripts.Models.Action;
 
 namespace Iternia.Scripts.Core;
 
@@ -72,11 +75,71 @@ public class TileMask
         return new TileMask(posList);
     }
 
-    public TileMask Intersect(TileMask other)
+    public static TileMask AlwaysAbleToAttack(Array<Action> actions)
     {
-        var combined = new HashSet<GridPos>(Positions);
-        combined.IntersectWith(other.Positions);
-        return new TileMask(combined);
+        TileMask suitableTiles = new([]);
+        List<TileMask> whichTilesCanBeTargeted = [];
+        foreach (Action action in actions)
+        {
+            string actionTargetString = action.TargetSquares.ToString();
+            if (!actionTargetString.Contains('.') && action.TargetSide == TargetSide.Enemy)
+            {
+                suitableTiles =  suitableTiles.Add(action.OriginSquares);
+            }
+            else
+            {
+                for (int len = 0; len < actionTargetString.Length; len++)
+                {
+                    if (action.OriginSquares.ToString()[len] == 'X')
+                    {
+                        if (whichTilesCanBeTargeted.ElementAtOrDefault(len) != null)
+                            whichTilesCanBeTargeted[len] =  whichTilesCanBeTargeted[len].Add(action.OriginSquares);
+                        else 
+                            whichTilesCanBeTargeted.Add(action.OriginSquares);
+                    }
+                }
+            }
+        }
+        
+        for (int count = 0; count < whichTilesCanBeTargeted.Count; count++)
+        {
+            if (!whichTilesCanBeTargeted[count].ToString().Contains('.'))
+            {
+                string tempPosToAdd = "";
+                for (int count2 = 1; count2 <= whichTilesCanBeTargeted.Count; count2++)
+                {
+                    if (count2 % 4 == 0) tempPosToAdd += '/';
+                    else if (count2 != count) tempPosToAdd += '.';
+                    else tempPosToAdd += 'X';
+                }
+                suitableTiles = suitableTiles.Add(Parse(tempPosToAdd));
+            }
+        }
+        return suitableTiles;
+    }
+
+    public TileMask Add(TileMask tilesToAdd)
+    {
+        string currentPositions = ToString();
+        string newPositions = tilesToAdd.ToString();
+        string combinedPositions = "";
+        for (int len = 0; len < currentPositions.Length; len++)
+        {
+            switch (currentPositions[len])
+            {
+                case 'X':
+                    combinedPositions += 'X';
+                    break;
+                case '.':
+                    if (newPositions[len] == 'X') combinedPositions += 'X';
+                    else combinedPositions += '.';
+                    break;
+                case '/':
+                    combinedPositions += '/';
+                    break;
+            }
+        }
+        return Parse(combinedPositions);
     }
 
     public new string ToString()
