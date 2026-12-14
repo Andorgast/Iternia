@@ -1,10 +1,32 @@
 [gd_resource type="Resource" script_class="Unit" format=3 uid="uid://bpitloy2f8rbf"]
 
 [ext_resource type="Script" uid="uid://jxdcd3hq32hb" path="res://Scripts/Models/Unit.cs" id="1_lj2na"]
+[ext_resource type="Texture2D" uid="uid://fvblccnhm2u4" path="res://Assets/CharacterAsset/faber.png" id="1_vnpmt"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hxw71"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_vnpmt")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1_lj2na")
-Id = "Faber"
+Animations = SubResource("SpriteFrames_hxw71")
 Name = "Faber"
 Side = 1
 Actions = null

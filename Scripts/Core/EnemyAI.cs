@@ -11,7 +11,7 @@ public class EnemyAI
 {
     private static readonly Random _rng = new();
 
-    public static GridPos? PickMoveTarget(BattleState state, EnemyUnit enemy)
+    public static GridPos? PickMoveTarget(BattleState state, Unit enemy)
     {
         if (!MovementRules.TryFindUnitPosition(state, enemy.Name, out Formation formation, out GridPos currentPos))
             return null;
@@ -33,7 +33,7 @@ public class EnemyAI
         return candidates[_rng.Next(candidates.Count)];
     }
 
-    public static (Models.Action Action, GridPos TargetPos, GridPos? SecondTargetPos)? PickAbility(BattleState state, EnemyUnit enemy)
+    public static (Models.Action Action, GridPos TargetPos, GridPos? SecondTargetPos)? PickAbility(BattleState state, Unit enemy)
     {
         if (!MovementRules.TryFindUnitPosition(state, enemy.Name, out Formation formation, out GridPos enemyPos))
             return null;

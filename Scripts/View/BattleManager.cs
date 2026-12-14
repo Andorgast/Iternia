@@ -20,9 +20,9 @@ public partial class BattleManager : Node
     [Export] public Unit Player1Resource { get; set; }
     [Export] public Unit Player2Resource { get; set; }
     [Export] public Unit Player3Resource { get; set; }
-    [Export] public EnemyUnit Enemy1Resource { get; set; }
-    [Export] public EnemyUnit Enemy2Resource { get; set; }
-    [Export] public EnemyUnit Enemy3Resource { get; set; }
+    [Export] public Unit Enemy1Resource { get; set; }
+    [Export] public Unit Enemy2Resource { get; set; }
+    [Export] public Unit Enemy3Resource { get; set; }
     [Export] public TurnOrderHUD TurnOrderHUD{ get; set; }
     [Export] public UnitInfoPanel UnitInfoPanel { get; set; }
     [Export ] public UnitAbilityInfoPanel UnitAbilityInfoPanel { get; set; }
@@ -95,6 +95,12 @@ public partial class BattleManager : Node
         if (UnitViewScene != null)
         {
             var view = UnitViewScene.Instantiate();
+            AnimatedSprite2D animationPlayer = view.FindChild("AnimatedSprite2D") as AnimatedSprite2D;
+            if (animationPlayer == null) return;
+            animationPlayer.SpriteFrames = battleUnit.Animations;
+            animationPlayer.Play("idle");
+            float halfImageHeight = animationPlayer.SpriteFrames.GetFrameTexture("idle", 0).GetHeight() / 2 * -1;
+            animationPlayer.MoveLocalY(halfImageHeight);
             AddChild(view);
             
             GridView grid = side == TargetSide.Ally ? PlayerGrid : EnemyGrid;
@@ -113,8 +119,9 @@ public partial class BattleManager : Node
         }
     }
 
-    private bool TryExecuteAction(GridPos pos, TargetSide originSide, GridPos clickedPos)
+    private bool TryActionBroad(GridPos pos, TargetSide originSide, GridPos clickedPos)
     {
+        bool success = false;
         if (_currentAction == null) return false;
         
         TargetSide globalActionTargetSide;
@@ -152,93 +159,28 @@ public partial class BattleManager : Node
                 switch (globalActionTargetSide)
                 {
                     case TargetSide.Ally:
-                        _state.PlayerFormation.GetUnitAt(tilePosition);
+                        targetId = _state.PlayerFormation.GetUnitAt(tilePosition);
                         break;
                     case TargetSide.Enemy:
-                        _state.EnemyFormation.GetUnitAt(tilePosition);
+                        targetId = _state.EnemyFormation.GetUnitAt(tilePosition);
                         break;
                 }
                 Unit target = null;
                 if(TryIsUnitAlive(targetId)) target = _state.AllUnits[targetId];
                 if (target != null)
                 {
-                    ExecuteActionOnUnits(target, _currentAction.StatToChange, _currentAction.StatChangeAmount, _currentAction.Damage);
+                    ExecuteActionUnit(target, _currentAction.StatToChange, _currentAction.StatChangeAmount, _currentAction.Damage);
                     GD.Print($"Executed an action on {target.Name}");
+                    success = true;
                 }
             }
-            // string targetId = null;
-            // if (globalActionTargetSide == TargetSide.Ally || (_currentAction.TargetSide == TargetSide.Both && _enemyToTarget != null)) targetId = _state.PlayerFormation.GetUnitAt(clickedPos);
-            // else if (globalActionTargetSide == TargetSide.Enemy || (_currentAction.TargetSide == TargetSide.Both && _enemyToTarget == null)) targetId = _state.EnemyFormation.GetUnitAt(clickedPos);
-            // if(targetId != null && TryIsUnitAlive(targetId))
-            // {
-            //     Unit target = _state.AllUnits[targetId];
-            //     if (_currentAction.TargetType == TargetType.EnemyAndAlly && _currentAction.AllyTargetRange != AllyTargetRange.Self && _enemyToTarget != null)
-            //     {
-            //         string allyTilesToHighlight = null;
-            //         switch (_currentAction.AllyTargetRange)
-            //         {
-            //             case AllyTargetRange.Default:
-            //                 allyTilesToHighlight = _currentAction.TargetSquares.ToString();
-            //                 break;
-            //             case AllyTargetRange.NextToSelf:
-            //                 allyTilesToHighlight = TileMask.SquaresToHit(TileMask.Parse(".x./x.x/.x."), pos).ToString();
-            //                 break;
-            //         }
-            //         EnemyGrid.ClearHighlights();
-            //         EnemyGrid.HighlightTiles([clickedPos], TileColorReason.Hover);
-            //         PlayerGrid.ClearHighlights();
-            //         PlayerGrid.HighlightTiles(TileMask.Parse(allyTilesToHighlight).Positions, TileColorReason.TargetForAction);
-            //         _enemyToTarget = target;
-            //         GD.Print("executed half an action");
-            //         return true;
-            //     }
-            //     else if (_currentAction.TargetType == TargetType.EnemyAndAlly && _currentAction.AllyTargetRange == AllyTargetRange.Self)
-            //     {
-            //         if (_state.ActiveUnit.ExecuteAction(_currentAction))
-            //         {
-            //             ExecuteActionOnUnits(target, _currentAction.StatToChange, _currentAction.StatChangeAmount, _currentAction.Damage);
-            //             ExecuteActionOnUnits(_state.ActiveUnit, _currentAction.SecondaryStatToChange, _currentAction.SecondaryStatChangeAmount, _currentAction.SecondaryDamage);
-            //             GD.Print("executed a self action");
-            //         }
-            //         else GD.PrintErr("No actions left!");
-            //         UpdateBattleVisuals();
-            //         return true;
-            //     }
-            //     else if (_enemyToTarget != null && _currentAction.TargetType == TargetType.EnemyAndAlly)
-            //     {
-            //         if(_state.ActiveUnit.ExecuteAction(_currentAction))
-            //         {
-            //             ExecuteActionOnUnits(_enemyToTarget, _currentAction.StatToChange,
-            //                 _currentAction.StatChangeAmount, _currentAction.Damage);
-            //             ExecuteActionOnUnits(target, _currentAction.SecondaryStatToChange,
-            //                 _currentAction.SecondaryStatChangeAmount, _currentAction.SecondaryDamage);
-            //             GD.Print("executed an double action");
-            //         }
-            //         else GD.PrintErr("No actions left!");
-            //         UpdateBattleVisuals();
-            //         return true;
-            //     }
-            //
-            //     if (_state.ActiveUnit.ExecuteAction(_currentAction))
-            //     {
-            //         ExecuteActionOnUnits(target, _currentAction.StatToChange, _currentAction.StatChangeAmount,
-            //             _currentAction.Damage);
-            //         GD.Print("Action execution should be done here");
-            //     }
-            //     else GD.PrintErr("No actions left!");
-            //     UpdateBattleVisuals();
-            // }
-            // else
-            // {
-            //     GD.PrintErr("No viable target found!");
-            // }
         }
         else
         {
             GD.PrintErr("Conditions for the attack not met!");
         }
         UpdateBattleVisuals();
-        return false;
+        return success;
     }
 
     private void HandleTileClicked(TargetSide clickedSide, GridPos clickedPos)
@@ -255,7 +197,7 @@ public partial class BattleManager : Node
         if (_currentAction != null && clickedSide == _currentAction.TargetSide)
         {
             MovementRules.TryFindUnitPosition(_state, _state.ActiveUnit.Name, out Formation formation, out GridPos pos);
-            if(TryExecuteAction(pos, TargetSide.Ally, clickedPos)) _state.ActiveUnit.ActionPoints--;
+            if(TryActionBroad(pos, TargetSide.Ally, clickedPos)) _state.ActiveUnit.ActionPoints--;
             if(_state.ActiveUnit.ActionPoints <= 0) ButtonManager.RemoveButtons();
             return;
         }
@@ -275,6 +217,7 @@ public partial class BattleManager : Node
 
     public bool TryIsUnitAlive(string unitId)
     {
+        if (unitId == null) return false;
         int hp;
         try
         {
@@ -360,7 +303,7 @@ public partial class BattleManager : Node
         if(startNextTurn) StartTurn();
     }
 
-    private void ExecuteActionOnUnits(Unit unit, Stat statToChange, float statChangeAmount, int damage)
+    private void ExecuteActionUnit(Unit unit, Stat statToChange, float statChangeAmount, int damage)
     {
         ApplyStatChange(unit, statToChange, statChangeAmount);
         int oldHp = unit.Hp;
@@ -443,7 +386,7 @@ public partial class BattleManager : Node
         
         if (_state.ActiveUnit.Side == TargetSide.Enemy)
         {
-            if (_state.ActiveUnit is EnemyUnit enemyUnit)
+            if (_state.ActiveUnit is Unit enemyUnit)
             {
                 GD.Print($"Enemy {_state.ActiveUnit.Name} executing AI turn.");
                 //TODO execute enemy action
@@ -458,6 +401,7 @@ public partial class BattleManager : Node
                         {
                             TryMoveUnit(enemyUnit, (GridPos)target);
                         }
+                        else enemyUnit.Movement -= 1;
                     }
                     else
                     {
@@ -467,8 +411,7 @@ public partial class BattleManager : Node
                             _currentAction = actionWTarget.Value.Action;
                             MovementRules.TryFindUnitPosition(_state, _state.ActiveUnit.Name, out Formation formation,
                                 out GridPos pos);
-                            if (TryExecuteAction(pos, TargetSide.Enemy, actionWTarget.Value.TargetPos))
-                                _state.ActiveUnit.ActionPoints--;
+                            if (TryActionBroad(pos, TargetSide.Enemy, actionWTarget.Value.TargetPos)) _state.ActiveUnit.ActionPoints--;
                         }
                         else
                         {

@@ -1,12 +1,6 @@
 [gd_scene format=3 uid="uid://caloj1bhbytom"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ix2id"]
-size = Vector2(20, 20)
-
 [node name="UnitView" type="Node2D" unique_id=1738822366]
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=501001756]
-texture = SubResource("PlaceholderTexture2D_ix2id")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=738517893]
 offset_left = -20.0
@@ -15,3 +9,5 @@ offset_right = 20.0
 offset_bottom = -22.0
 value = 100.0
 show_percentage = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2104653168]
