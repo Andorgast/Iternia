@@ -94,13 +94,14 @@ public partial class BattleManager : Node
         GD.Print($"Spawning '{battleUnit.Name}' on {side} at ({pos.collum},{pos.row}) -> placed={placed}");
         if (UnitViewScene != null)
         {
-            var view = UnitViewScene.Instantiate();
+            Node2D view = UnitViewScene.Instantiate() as Node2D;
             AnimatedSprite2D animationPlayer = view.FindChild("AnimatedSprite2D") as AnimatedSprite2D;
             if (animationPlayer == null) return;
             animationPlayer.SpriteFrames = battleUnit.Animations;
             animationPlayer.Play("idle");
             float halfImageHeight = animationPlayer.SpriteFrames.GetFrameTexture("idle", 0).GetHeight() / 2 * -1;
             animationPlayer.MoveLocalY(halfImageHeight);
+            view.Modulate = new Color("ffffff78");
             AddChild(view);
             
             GridView grid = side == TargetSide.Ally ? PlayerGrid : EnemyGrid;
@@ -357,6 +358,8 @@ public partial class BattleManager : Node
 
     public void EndTurn(bool startTurnAutomatically)
     {
+        Node2D currentUnitView = _unitViews[_state.ActiveUnit.Name] as Node2D;
+        currentUnitView.Modulate = new Color("ffffff78");
         _currentAction = null;
         PlayerGrid?.ClearHighlights();
         EnemyGrid?.ClearHighlights();
@@ -379,6 +382,8 @@ public partial class BattleManager : Node
         UpdateTurnOrder();
         GD.Print($"Turn started for: {_state.ActiveUnit.Name}");
         GD.Print($"DEBUG Budget: MoveSteps={_state.ActiveUnit.Movement}, AP={_state.ActiveUnit.ActionPoints}");
+        Node2D currentUnitView = _unitViews[_state.ActiveUnit.Name] as Node2D;
+        currentUnitView.Modulate = new Color("ffffff");
         
         UpdateMovementHighlights();
         UnitInfoPanel?.UpdateInfo(_state.ActiveUnit);
