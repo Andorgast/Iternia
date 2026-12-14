@@ -4,10 +4,32 @@
 [ext_resource type="Resource" path="res://Resources/Abilities/Aggro.tres" id="2_aggroab"]
 [ext_resource type="Resource" uid="uid://dgmnk4s2be8al" path="res://Resources/Abilities/SummonBirdTotem.tres" id="2_gtw7n"]
 [ext_resource type="Resource" uid="uid://cyfsdm11ne6dd" path="res://Resources/Abilities/Rapier.tres" id="3_x6q3c"]
+[ext_resource type="Texture2D" uid="uid://c3x50sy6rmup5" path="res://Assets/CharacterAsset/aster.webp" id="4_x6q3c"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vnpmt"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_x6q3c")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1_ja6q3")
-Id = "Aster"
+Animations = SubResource("SpriteFrames_vnpmt")
 Name = "Aster"
 Actions = Array[Object]([ExtResource("2_aggroab"), ExtResource("2_gtw7n"), ExtResource("3_x6q3c")])
 Resistances = Array[int]([0])

@@ -8,7 +8,7 @@ namespace Iternia.Scripts.Models;
 [GlobalClass]
 public partial class Unit : Resource
 {
-    [Export] private PackedScene _unitScene;
+    [Export] public SpriteFrames Animations;
     [Export] public string Name { get; protected set; }
     [Export] public TargetSide Side { get; set; }
     [Export] public Array<Action> Actions { get; protected set; }
@@ -32,6 +32,7 @@ public partial class Unit : Resource
     public int MaxActionPoints;
     public int ActionPoints;
     public float Aggro;
+    public TileMask AllowedTiles;
     public int TakeDamage(int damageToTake, Element attackType)
     {
         if (damageToTake == 0) ;
@@ -52,6 +53,7 @@ public partial class Unit : Resource
         MaxActionPoints = InitialActionPoints;
         ActionPoints = InitialActionPoints;
         Aggro = InitialAggro;
+        AllowedTiles = TileMask.AlwaysAbleToAttack(Actions);
     }
 
     public bool ExecuteAction(Action action)

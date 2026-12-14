@@ -2,12 +2,34 @@
 
 [ext_resource type="Script" uid="uid://jxdcd3hq32hb" path="res://Scripts/Models/Unit.cs" id="1_0xj7y"]
 [ext_resource type="Resource" uid="uid://cl4cmu7p46kj3" path="res://Resources/Abilities/RapidStrike.tres" id="2_rapids"]
-[ext_resource type="Resource" path="res://Resources/Abilities/BlitzRush.tres" id="3_blitz"]
+[ext_resource type="Resource" uid="uid://b53fs8ey6t4ud" path="res://Resources/Abilities/BlitzRush.tres" id="3_blitz"]
+[ext_resource type="Texture2D" uid="uid://56vau7fil5aa" path="res://Assets/CharacterAsset/eric.png" id="4_782ce"]
 [ext_resource type="Resource" uid="uid://ber3ggqiw3qpc" path="res://Resources/Abilities/ChainStrike.tres" id="4_chains"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xkj1e"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_782ce")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1_0xj7y")
-Id = "Eric"
+Animations = SubResource("SpriteFrames_xkj1e")
 Name = "Eric"
 Actions = Array[Object]([ExtResource("2_rapids"), ExtResource("3_blitz"), ExtResource("4_chains")])
 Resistances = null

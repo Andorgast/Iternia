@@ -4,10 +4,32 @@
 [ext_resource type="Resource" uid="uid://dgmnk4s2be8al" path="res://Resources/Abilities/SummonBirdTotem.tres" id="2_birdtot"]
 [ext_resource type="Resource" uid="uid://boske7fp3qcuj" path="res://Resources/Abilities/Heal.tres" id="3_8tw6s"]
 [ext_resource type="Resource" uid="uid://cotglxlhthlnq" path="res://Resources/Abilities/FireTotem.tres" id="3_firetot"]
+[ext_resource type="Texture2D" uid="uid://dmj3brubgcp5o" path="res://Assets/CharacterAsset/elena.webp" id="4_j7tiq"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h2tg4"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_j7tiq")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1_0mvul")
-Id = "Elaena"
+Animations = SubResource("SpriteFrames_h2tg4")
 Name = "Elaena"
 Actions = Array[Object]([ExtResource("2_birdtot"), ExtResource("3_firetot"), ExtResource("3_8tw6s")])
 Resistances = Array[int]([0, 3, 2])
