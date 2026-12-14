@@ -8,6 +8,7 @@ namespace Iternia.Scripts.Models;
 [GlobalClass]
 public partial class Action : Resource
 {
+    [Export] public SpriteFrames Animation;
     [Export] public string Id;
     [Export] public string Name;
     [Export] protected Basis InitialOriginSquares;

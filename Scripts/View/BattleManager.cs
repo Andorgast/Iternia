@@ -95,6 +95,12 @@ public partial class BattleManager : Node
         if (UnitViewScene != null)
         {
             var view = UnitViewScene.Instantiate();
+            AnimatedSprite2D animationPlayer = view.FindChild("AnimatedSprite2D") as AnimatedSprite2D;
+            if (animationPlayer == null) return;
+            animationPlayer.SpriteFrames = battleUnit.Animations;
+            animationPlayer.Play("idle");
+            float halfImageHeight = animationPlayer.SpriteFrames.GetFrameTexture("idle", 0).GetHeight() / 2 * -1;
+            animationPlayer.MoveLocalY(halfImageHeight);
             AddChild(view);
             
             GridView grid = side == TargetSide.Ally ? PlayerGrid : EnemyGrid;

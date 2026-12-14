@@ -2,9 +2,27 @@
 
 [ext_resource type="Script" uid="uid://jxdcd3hq32hb" path="res://Scripts/Models/Unit.cs" id="1_lj2na"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_frh0w"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
 [resource]
 script = ExtResource("1_lj2na")
-Id = "Faber"
+_unitAnimations = SubResource("SpriteFrames_frh0w")
 Name = "Faber"
 Side = 1
 Actions = null

@@ -26,7 +26,7 @@ public class TileMask
 
         for (int collum = 0; collum < 3; collum++)
         {
-            if (rows[collum].Length != 3)
+            if (rows[collum].Length != 3) 
                 throw new ArgumentException("Each row in TileMask string must have exactly 3 characters.", nameof(mask));
 
             for (int rank = 0; rank < 3; rank++)
@@ -106,7 +106,7 @@ public class TileMask
             if (!whichTilesCanBeTargeted[count].ToString().Contains('.'))
             {
                 string tempPosToAdd = "";
-                for (int count2 = 1; count2 <= whichTilesCanBeTargeted.Count; count2++)
+                for (int count2 = 1; count2 <= whichTilesCanBeTargeted.Count + 1; count2++)
                 {
                     if (count2 % 4 == 0) tempPosToAdd += '/';
                     else if (count2 != count) tempPosToAdd += '.';

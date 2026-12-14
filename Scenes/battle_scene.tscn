@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://dnmlre5q5vd8k" path="res://Scripts/View/GridView.cs" id="3_gt16y"]
 [ext_resource type="Resource" uid="uid://dabyavin10wi3" path="res://Resources/Characters/Aster.tres" id="3_xdap8"]
 [ext_resource type="PackedScene" uid="uid://b72lkjg7bwwx7" path="res://Scenes/battle_tile.tscn" id="4_20f6w"]
-[ext_resource type="Resource" uid="uid://cd3e2arr1fe07" path="res://Resources/Characters/Eric.tres" id="4_f856b"]
+[ext_resource type="Resource" uid="uid://cyegxaxi540ob" path="res://Resources/Characters/Thalia.tres" id="4_lyouy"]
 [ext_resource type="Resource" uid="uid://divwvjwt5vn75" path="res://Resources/Characters/Elaena.tres" id="5_778cw"]
 [ext_resource type="Resource" uid="uid://ba3ueld1g3df" path="res://Resources/Enemies/slime1_forest.tres" id="6_lyouy"]
 [ext_resource type="PackedScene" uid="uid://yitm8djlcual" path="res://Scenes/turn_order_hud.tscn" id="7_w4764"]
@@ -116,7 +116,7 @@ PlayerGrid = NodePath("PlayerGrid")
 EnemyGrid = NodePath("EnemyGrid")
 UnitViewScene = ExtResource("2_3gnqe")
 Player1Resource = ExtResource("3_xdap8")
-Player2Resource = ExtResource("4_f856b")
+Player2Resource = ExtResource("4_lyouy")
 Player3Resource = ExtResource("5_778cw")
 Enemy1Resource = ExtResource("6_lyouy")
 Enemy2Resource = ExtResource("6_lyouy")

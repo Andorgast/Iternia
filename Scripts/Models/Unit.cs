@@ -8,7 +8,7 @@ namespace Iternia.Scripts.Models;
 [GlobalClass]
 public partial class Unit : Resource
 {
-    [Export] private PackedScene _unitScene;
+    [Export] public SpriteFrames Animations;
     [Export] public string Name { get; protected set; }
     [Export] public TargetSide Side { get; set; }
     [Export] public Array<Action> Actions { get; protected set; }

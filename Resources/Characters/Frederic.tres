@@ -5,9 +5,27 @@
 [ext_resource type="Resource" path="res://Resources/Abilities/Aggro.tres" id="2_n0jio"]
 [ext_resource type="Resource" uid="uid://cyfsdm11ne6dd" path="res://Resources/Abilities/Rapier.tres" id="3_i3end"]
 
+[sub_resource type="SpriteFrames" id="SpriteFrames_ac05w"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
 [resource]
 script = ExtResource("1_bv1lb")
-Id = "Frederic"
+_unitAnimations = SubResource("SpriteFrames_ac05w")
 Name = "Frederic"
 Actions = Array[Object]([ExtResource("1_k6yut"), ExtResource("2_n0jio"), ExtResource("3_i3end")])
 Resistances = Array[int]([4, 5])

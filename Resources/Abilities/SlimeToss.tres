@@ -6,7 +6,7 @@
 script = ExtResource("1_va75h")
 Id = "SlimeToss"
 Name = "Slime toss"
-InitialOriginSquares = Basis(1.1, 1.1, 0, 0, 1.1, 0, 1.1, 1.1, 0)
+InitialOriginSquares = Basis(0, 1.1, 1.1, 1.1, 1.1, 1.1, 0, 1.1, 1.1)
 InitialTargetSquares = Basis(0, 1.1, 1.1, 1.1, 1.1, 1.1, 0, 1.1, 1.1)
 InitialAoiSquares = Basis(0, 1.1, 0, 1.1, 1.1, 1.1, 0, 1.1, 0)
 TargetType = 1

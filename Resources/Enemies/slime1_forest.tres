@@ -4,9 +4,32 @@
 [ext_resource type="Resource" uid="uid://cl4cmu7p46kj3" path="res://Resources/Abilities/RapidStrike.tres" id="1_rjrud"]
 [ext_resource type="Resource" uid="uid://7xqcrcxmb13a" path="res://Resources/Abilities/SlimeToss.tres" id="2_6xq2m"]
 [ext_resource type="Resource" uid="uid://bo1ytn2iaxlc8" path="res://Resources/Abilities/SlimePunch.tres" id="3_1cbrn"]
+[ext_resource type="Texture2D" uid="uid://dl3utr76cpblw" path="res://Assets/CharacterAsset/purepng.com-goblingoblincreatureeuropean-folkloredemonghost-1701527776653senmi.png" id="4_1cbrn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lj2na"]
+animations = [{
+"frames": [],
+"loop": 0,
+"name": &"attack_magic",
+"speed": 5.0
+}, {
+"frames": [],
+"loop": 0,
+"name": &"attack_weapon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1cbrn")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
 
 [resource]
 script = ExtResource("1_01hix")
+Animations = SubResource("SpriteFrames_lj2na")
 Name = "Mushroom slime"
 Side = 1
 Actions = Array[Object]([ExtResource("1_rjrud"), ExtResource("2_6xq2m"), ExtResource("3_1cbrn")])
