@@ -25,6 +25,7 @@ animations = [{
 }]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_lj2na")
 Animations = SubResource("SpriteFrames_hxw71")
 Name = "Faber"

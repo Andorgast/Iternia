@@ -1,19 +1,103 @@
 [gd_resource type="Resource" script_class="Action" format=3 uid="uid://cyfsdm11ne6dd"]
 
+[ext_resource type="Texture2D" uid="uid://bcup83nqb4n2k" path="res://Assets/Attacks/Testattack/landing_0000.png" id="1_nbnjs"]
 [ext_resource type="Script" uid="uid://cl6mib0yubm5u" path="res://Scripts/Models/Action.cs" id="1_pobh2"]
+[ext_resource type="Texture2D" uid="uid://cgnhugcp6k2dy" path="res://Assets/Attacks/Testattack/landing_0001.png" id="2_ri0gn"]
+[ext_resource type="Texture2D" uid="uid://c2sfi076a7tsd" path="res://Assets/Attacks/Testattack/landing_0002.png" id="3_s5xun"]
+[ext_resource type="Texture2D" uid="uid://csq7yqjtboyn6" path="res://Assets/Attacks/Testattack/landing_0003.png" id="4_m58mx"]
+[ext_resource type="Texture2D" uid="uid://drd75304yn4ol" path="res://Assets/Attacks/Testattack/landing_0004.png" id="5_6d6tm"]
+[ext_resource type="Texture2D" uid="uid://bujxlq2wvkisx" path="res://Assets/Attacks/Testattack/landing_0005.png" id="6_tcoak"]
+[ext_resource type="Texture2D" uid="uid://cofnd0cgmuphh" path="res://Assets/Attacks/Testattack/landing_0006.png" id="7_whoxl"]
+[ext_resource type="Texture2D" uid="uid://ihvjqt2m2qru" path="res://Assets/Attacks/Testattack/landing_0007.png" id="8_u1d0b"]
+[ext_resource type="Texture2D" uid="uid://b3ka3b8f13r3n" path="res://Assets/Attacks/Testattack/sending_0000.png" id="9_il7al"]
+[ext_resource type="Texture2D" uid="uid://bwmpe5otdyqxj" path="res://Assets/Attacks/Testattack/sending_0001.png" id="10_js2qj"]
+[ext_resource type="Texture2D" uid="uid://batgn612htjmk" path="res://Assets/Attacks/Testattack/sending_0002.png" id="11_6t3c0"]
+[ext_resource type="Texture2D" uid="uid://cikolcf7f72n5" path="res://Assets/Attacks/Testattack/sending_0003.png" id="12_lmm1b"]
+[ext_resource type="Texture2D" uid="uid://f5am0l11et2t" path="res://Assets/Attacks/Testattack/sending_0004.png" id="13_n6goq"]
+[ext_resource type="Texture2D" uid="uid://t4ablhm8ukuv" path="res://Assets/Attacks/Testattack/sending_0005.png" id="14_b7u4s"]
+[ext_resource type="Texture2D" uid="uid://5unf1jls5fch" path="res://Assets/Attacks/Testattack/sending_0006.png" id="15_tikwl"]
+[ext_resource type="Texture2D" uid="uid://qdv4t3wgq5k3" path="res://Assets/Attacks/Testattack/sending_0007.png" id="16_qt4t2"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tr0qa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_nbnjs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_ri0gn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_s5xun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_m58mx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_6d6tm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tcoak")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_whoxl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_u1d0b")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"landing",
+"speed": 24.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_il7al")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_js2qj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_6t3c0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_lmm1b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_n6goq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_b7u4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tikwl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_qt4t2")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"sending",
+"speed": 24.0
+}]
 
 [resource]
 script = ExtResource("1_pobh2")
+Animation = SubResource("SpriteFrames_tr0qa")
 Id = "Rapier"
 Name = "Rapier"
-InitialOriginSquares = Basis(0, 1.1, 1.1, 0, 1.1, 0, 0, 1.1, 1.1)
-InitialTargetSquares = Basis(0, 1.1, 0, 1.1, 1.1, 1.1, 0, 1.1, 0)
-InitialAoiSquares = Basis(0, 0, 0, 0, 1.1, 0, 0, 0, 0)
-TargetType = 2
-AllyTargetRange = 1
+InitialOriginSquares = Basis(1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1)
+InitialTargetSquares = Basis(1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.1, 1.87)
+InitialAoiSquares = Basis(1.68, 1.26, 1.485, 1.13, 1.1, 1.135, 2.155, 1.565, 2.24)
+TargetType = 1
+AllyTargetRange = 0
 TileEffects = null
 ActionElement = 4
-TargetSide = 2
+TargetSide = 1
 SecondaryStatToChange = 2
 SecondaryStatChangeAmount = 3.0
 Damage = 20

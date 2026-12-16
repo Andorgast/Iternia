@@ -28,6 +28,7 @@ animations = [{
 }]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_77lb8")
 Animations = SubResource("SpriteFrames_17aig")
 Name = "Thalia"

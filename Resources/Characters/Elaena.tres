@@ -28,6 +28,7 @@ animations = [{
 }]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_0mvul")
 Animations = SubResource("SpriteFrames_h2tg4")
 Name = "Elaena"

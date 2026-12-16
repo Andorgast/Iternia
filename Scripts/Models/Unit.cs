@@ -9,7 +9,7 @@ namespace Iternia.Scripts.Models;
 public partial class Unit : Resource
 {
     [Export] public SpriteFrames Animations;
-    [Export] public string Name { get; protected set; }
+    [Export] public string Name { get; set; }
     [Export] public TargetSide Side { get; set; }
     [Export] public Array<Action> Actions { get; protected set; }
     [Export] public Array<Element> Resistances { get; set; }
@@ -73,6 +73,26 @@ public partial class Unit : Resource
     {
         if (Movement - 1 < 0) ActionPoints--;
         else Movement--;
+    }
+
+    public void CloneFrom(Unit oldUnit)
+    {
+        Animations = oldUnit.Animations;
+        Name = oldUnit.Name;
+        Side = oldUnit.Side;
+        Actions = oldUnit.Actions;
+        Resistances = oldUnit.Resistances;
+        Weaknesses = oldUnit.Weaknesses;
+        Attack = oldUnit.InitialAttack;
+        Hp = oldUnit.InitialHp;
+        MaxHp = oldUnit.InitialHp;
+        Speed = oldUnit.InitialSpeed;
+        MaxMovement = oldUnit.InitialMovement;
+        Movement = oldUnit.InitialMovement;
+        MaxActionPoints = oldUnit.InitialActionPoints;
+        ActionPoints = oldUnit.InitialActionPoints;
+        Aggro = oldUnit.InitialAggro;
+        AllowedTiles = TileMask.AlwaysAbleToAttack(Actions);
     }
 }
 

@@ -119,3 +119,5 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 color = Color(0.5686275, 0, 1, 1)
 color_ramp = SubResource("Gradient_8y1ju")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1205286732]

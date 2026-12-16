@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dl3utr76cpblw" path="res://Assets/CharacterAsset/very-clearly-a-mushroom-slime.png" id="4_1cbrn"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_lj2na"]
+resource_local_to_scene = true
 animations = [{
 "frames": [],
 "loop": 0,
@@ -28,6 +29,7 @@ animations = [{
 }]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_01hix")
 Animations = SubResource("SpriteFrames_lj2na")
 Name = "Mushroom slime"

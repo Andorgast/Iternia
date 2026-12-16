@@ -28,6 +28,7 @@ animations = [{
 }]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_bv1lb")
 Animations = SubResource("SpriteFrames_lmaiv")
 Name = "Frederic"

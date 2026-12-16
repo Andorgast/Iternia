@@ -28,6 +28,7 @@ animations = [{
 }]
 
 [resource]
+resource_local_to_scene = true
 script = ExtResource("1_ja6q3")
 Animations = SubResource("SpriteFrames_vnpmt")
 Name = "Aster"

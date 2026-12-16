@@ -2,6 +2,8 @@ using System;
 using Godot;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.Serialization.Formatters.Binary;
+using System.Text.Json;
 using Iternia.Scripts.Core;
 using Iternia.View;
 
@@ -20,9 +22,7 @@ public partial class BattleManager : Node
     [Export] public Unit Player1Resource { get; set; }
     [Export] public Unit Player2Resource { get; set; }
     [Export] public Unit Player3Resource { get; set; }
-    [Export] public Unit Enemy1Resource { get; set; }
-    [Export] public Unit Enemy2Resource { get; set; }
-    [Export] public Unit Enemy3Resource { get; set; }
+    [Export] public Unit EnemyResource { get; set; }
     [Export] public TurnOrderHUD TurnOrderHUD{ get; set; }
     [Export] public UnitInfoPanel UnitInfoPanel { get; set; }
     [Export ] public UnitAbilityInfoPanel UnitAbilityInfoPanel { get; set; }
@@ -48,9 +48,9 @@ public partial class BattleManager : Node
         SpawnUnitFromResource(Player1Resource, TargetSide.Ally, new GridPos(1, 0));
         SpawnUnitFromResource(Player2Resource, TargetSide.Ally, new GridPos(2, 1));
         SpawnUnitFromResource(Player3Resource, TargetSide.Ally, new GridPos(2, 2));
-        SpawnUnitFromResource(Enemy1Resource, TargetSide.Enemy, new GridPos(0, 1));
-        SpawnUnitFromResource(Enemy2Resource, TargetSide.Enemy, new GridPos(2, 2));
-        SpawnUnitFromResource(Enemy3Resource, TargetSide.Enemy, new GridPos(0, 2));
+        SpawnUnitFromResource(EnemyResource, TargetSide.Enemy, new GridPos(0, 1));
+        SpawnUnitFromResource(EnemyResource, TargetSide.Enemy, new GridPos(2, 2));
+        SpawnUnitFromResource(EnemyResource, TargetSide.Enemy, new GridPos(0, 2));
 
         TurnOrderHUD?.Setup(_state.AllUnits);
         
@@ -84,10 +84,22 @@ public partial class BattleManager : Node
         }
     }
 
-    private void SpawnUnitFromResource(Unit battleUnit, TargetSide side, GridPos pos)
+    private void SpawnUnitFromResource(Unit resource, TargetSide side, GridPos pos)
     {
-        if (battleUnit == null) return;
-        battleUnit.Init();
+        if (resource == null) return;
+        resource.Init();
+        Unit battleUnit = new Unit();
+        battleUnit.CloneFrom(resource);
+        string uneditedName = battleUnit.Name;
+        while (_state.AllUnits.TryGetValue(battleUnit.Name, out Unit sameUnit))
+        {
+            if (sameUnit.Name == uneditedName) battleUnit.Name += " 1";
+            else
+            {
+                int count = int.Parse(battleUnit.Name.Last().ToString()) + 1;
+                battleUnit.Name = uneditedName + " " + count;
+            }
+        }
         _state.AllUnits[battleUnit.Name] = battleUnit;
         Formation formation = side == TargetSide.Ally ? _state.PlayerFormation : _state.EnemyFormation;
         bool placed = formation.PlaceUnit(battleUnit.Name, pos);
@@ -139,16 +151,21 @@ public partial class BattleManager : Node
             )
            )
         {
+            if (originSide == TargetSide.Ally) PlayerGrid.PlayAnimation(pos, _currentAction.Animation, false);
+            else EnemyGrid.PlayAnimation(pos, _currentAction.Animation, false);
+            
             foreach (GridPos tilePosition in TileMask.SquaresToHit(_currentAction.AoiSquares, clickedPos).Positions)
             {
-                foreach (TileEffect tileEffect in _currentAction.TileEffects)
+                foreach (TileEffect tileEffect in  _currentAction.TileEffects)
                 {
                     switch (globalActionTargetSide)
                     {
                         case TargetSide.Ally:
+                            PlayerGrid.PlayAnimation(tilePosition, _currentAction.Animation, true);
                             PlayerGrid.AddTileEffect(tilePosition, tileEffect);
                             break;
                         case TargetSide.Enemy:
+                            EnemyGrid.PlayAnimation(tilePosition, _currentAction.Animation, true);
                             EnemyGrid.AddTileEffect(tilePosition, tileEffect);
                             break;
                     }
@@ -161,9 +178,11 @@ public partial class BattleManager : Node
                 {
                     case TargetSide.Ally:
                         targetId = _state.PlayerFormation.GetUnitAt(tilePosition);
+                        PlayerGrid.PlayAnimation(tilePosition, _currentAction.Animation, true);
                         break;
                     case TargetSide.Enemy:
                         targetId = _state.EnemyFormation.GetUnitAt(tilePosition);
+                        EnemyGrid.PlayAnimation(tilePosition, _currentAction.Animation, true);
                         break;
                 }
                 Unit target = null;
@@ -243,7 +262,7 @@ public partial class BattleManager : Node
         if(_state.ActiveUnit.ActionPoints <= 0) ButtonManager.RemoveButtons();
         if (_state.ActiveUnit.ActionPoints <= 0 && _state.ActiveUnit.Movement <= 0)
         {
-            GD.Print($"Player {_state.ActiveUnit} turn ended automatically.");
+            GD.Print($"Player {_state.ActiveUnit.Name} turn ended automatically.");
             EndTurn(true);
         }
     }

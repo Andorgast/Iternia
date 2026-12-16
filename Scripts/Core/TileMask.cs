@@ -63,9 +63,9 @@ public class TileMask
         {
             for (int row = -1; row < 2; row++)
             {
-                if (originPoint.collum + collum >= 0 && originPoint.collum +collum <= 3
+                if (originPoint.collum + collum >= 0 && originPoint.collum + collum < 3
                     &&
-                    originPoint.row + row >= 0 && originPoint.row <= 3
+                    originPoint.row + row >= 0 && originPoint.row + row < 3
                     &&
                     aoi.Positions.Contains(new GridPos(collum + 1, row + 1))
                 )

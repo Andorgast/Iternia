@@ -3,6 +3,7 @@ using Godot;
 using Iternia.Scripts.Core;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using Godot.Collections;
 using Iternia.Scripts.Models;
 
@@ -61,6 +62,17 @@ public partial class GridView : Node2D
     public void AddTileEffect(GridPos position, TileEffect tileEffectToApply)
     {
         _tiles[position].TileEffectList.Add(tileEffectToApply);
+    }
+    
+    public async void PlayAnimation(GridPos position, SpriteFrames spriteFrames, bool landing)
+    {
+        if (spriteFrames == null) return;
+        await Task.Delay(200);
+        if(landing) await Task.Delay(200);
+        AnimatedSprite2D animatedSprite2D = _tiles[position].FindChild("AnimatedSprite2D") as AnimatedSprite2D;
+        if (animatedSprite2D == null) return;
+        animatedSprite2D.SpriteFrames = spriteFrames;
+        animatedSprite2D.Play(landing ? "landing" : "sending");
     }
     
     private void GenerateGrid()
